@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>RDK Apontamento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Apontamento de produção da RDK: Ordem de Compra, Lavação do Flake, Extrusão e Produção de Vaso.">
+  <meta name="theme-color" content="#2F6B47">
+  <!-- Instalação como aplicativo (Tela de Início do iPhone/iPad e Android) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RDK Apontamento">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="icon" href="icones/icone-192.png" type="image/png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="app"><p class="carregando">Carregando…</p></div>
+  <div id="camada-dialogo"></div>
+  <div id="snackbar" role="status" aria-live="polite" hidden></div>
+
+  <script src="xlsx.js"></script>
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Modo offline e instalação (só funciona servido por http(s), não abrindo o arquivo direto).
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  </script>
+</body>
+</html>
